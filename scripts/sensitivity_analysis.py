@@ -35,7 +35,7 @@ IS_END_DATE = "2022-12-31"
 # Fixed parameters
 SPOT_SYMBOL = "BOVA11"
 RISK_FREE_RATE = 0.0
-NUM_SIMULATIONS = 1000  # Reduced for quick validation
+NUM_SIMULATIONS = 10000  # Reduced for quick validation
 
 
 def run_parameter_sweep(

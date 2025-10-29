@@ -16,7 +16,7 @@ from opstrat_backtester.core.engine import Backtester
 from opstrat_backtester.data_loader import OplabDataSource
 from opstrat_backtester.analytics.plots import plot_pnl
 
-from strategies.empirical_put_selling import EmpiricalPricingStrategy
+from strategies.empirical_put_selling_old import EmpiricalPricingStrategy
 from utils.metrics import calculate_all_metrics, format_metrics_report
 from utils.visualization import plot_drawdown, plot_trade_distribution
 from utils.reporting import save_results
@@ -31,6 +31,14 @@ def run_single_backtest(
     end_date: str = "2025-09-30",
     # Strategy parameters
     premium_threshold: float = 0.10,
+    option_type: str = "PUT",
+    trade_action: str = "SELL",
+    trade_structure: str = "credit_spread",
+    simulation_method: str = "daily_compounding",
+    vol_only: bool = True,
+    use_kde: bool = False,
+    kde_bandwidth: float = 0.5,
+    kde_points: int = 500,
     min_dte: int = 10,
     max_dte: int = 60,
     exit_dte: int = 0,
@@ -103,7 +111,15 @@ def run_single_backtest(
     print(f"  min_dte:            {min_dte}")
     print(f"  max_dte:            {max_dte}")
     print(f"  min_fvolume:        {min_fvolume}")
-    print(f"  initial_cash:    {initial_cash}")
+    print(f"  option_type:        {option_type}")
+    print(f"  trade_action:       {trade_action}")
+    print(f"  trade_structure:    {trade_structure}")
+    print(f"  simulation_method:  {simulation_method}")
+    print(f"  vol_only:           {vol_only}")
+    print(f"  use_kde:            {use_kde}")
+    print(f"  kde_bandwidth:      {kde_bandwidth}")
+    print(f"  kde_points:         {kde_points}")
+    print(f"  initial_cash:       {initial_cash}")
     print("\n" + "="*80 + "\n")
     
     # 1. Instantiate Data Source
@@ -122,7 +138,8 @@ def run_single_backtest(
         risk_free_rate=risk_free_rate,
         min_dte=min_dte,
         max_dte=max_dte,
-        min_fvolume=min_fvolume
+        min_fvolume=min_fvolume,
+        put_or_call=option_type,
     )
     
     # 3. Set up Backtester
@@ -162,6 +179,9 @@ def run_single_backtest(
             'start_date': start_date,
             'end_date': end_date,
             'premium_threshold': premium_threshold,
+            'option_type': option_type,
+            'trade_action': trade_action,
+            'trade_structure': trade_structure,
             'min_dte': min_dte,
             'max_dte': max_dte,
             'exit_dte': exit_dte,
@@ -169,7 +189,15 @@ def run_single_backtest(
             'num_simulations': num_simulations,
             'top_n_sells': top_n_sells,
             'risk_free_rate': risk_free_rate,
-            'min_fvolume': min_fvolume
+            'min_fvolume': min_fvolume,
+            'simulation_method': simulation_method,
+            'vol_only': vol_only,
+            'use_kde': use_kde,
+            'kde_bandwidth': kde_bandwidth,
+            'kde_points': kde_points,
+            'initial_cash': initial_cash,
+            'output_dir': output_dir,
+            'show_plots': show_plots
         }
         
         print("\nSaving results...")
@@ -217,10 +245,19 @@ if __name__ == "__main__":
         'start_date': START_DATE,
         'end_date': END_DATE,
         'premium_threshold': 0.0,      # 0% premium over model price
+        # Advanced strategy controls
+        'option_type': 'CALL',           # PUT, CALL, BOTH
+        'trade_action': 'SELL',         # SELL, BUY
+        'trade_structure': 'naked',  # naked, credit_spread, debit_spread
+        'simulation_method': 'period_sampling',  # daily_compounding, period_sampling
+        'vol_only': True,
+        'use_kde': False,
+        'kde_bandwidth': 0.5,
+        'kde_points': 500,
         'exit_dte': 0,                   # Hold to expiration
         'lookback_days': 4*252,            # 4 years of historical data
         'num_simulations': 10000,        # Monte Carlo paths
-        'top_n_sells': 5,                # Sell top 3 ranked puts
+        'top_n_sells': 1,                # Sell top 3 ranked puts
         'risk_free_rate': 0.0,          # 0% annual rate
         'save_results_flag': True,
         'show_plots': True,

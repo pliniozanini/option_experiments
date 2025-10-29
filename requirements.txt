@@ -6,6 +6,7 @@ scipy>=1.10.0
 
 # Environment and configuration
 python-dotenv>=1.0.0
+PyYAML>=6.0.0
 
 # Data visualization
 matplotlib>=3.7.0

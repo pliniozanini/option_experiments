@@ -26,6 +26,9 @@ class MonteCarloSimulation:
         Args:
             returns: Array-like object containing historical returns (daily recommended)
         """
+        # Set the random seed for reproducibility
+        self.seed = 42
+        np.random.seed(self.seed)
         # Convert input to numpy array if needed
         if isinstance(returns, pd.Series):
             self.returns = returns.values

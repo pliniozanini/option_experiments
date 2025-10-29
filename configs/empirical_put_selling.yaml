@@ -1,0 +1,33 @@
+# configs/empirical_put_selling.yaml
+
+# 1. Strategy Definition (uses existing EmpiricalPricingStrategy for parity)
+strategy:
+  name: "empirical_put_selling"
+  module: "strategies.empirical_put_selling.strategy"
+  class: "EmpiricalPricingStrategy"
+  parameters:
+    spot_symbol: "BOVA11"
+    put_or_call: "PUT"          # PUT or CALL
+    top_n_sells: 1
+
+    exit_dte: 0
+    min_dte: 10
+    max_dte: 60
+    min_fvolume: 100000
+
+    premium_threshold: 0.10
+    lookback_days: 252
+    num_simulations: 10000
+    risk_free_rate: 0.10
+
+# 2. Backtest Engine Settings
+backtest:
+  start_date: "2018-04-01"
+  end_date: "2022-12-31"
+  initial_cash: 3000
+
+# 3. Analysis & Reporting
+analysis:
+  results_path: "results/empirical_put_selling"
+  risk_free_rate: 0.10
+  save_artifacts: true

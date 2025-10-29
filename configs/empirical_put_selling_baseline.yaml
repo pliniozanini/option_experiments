@@ -1,0 +1,30 @@
+# Baseline config matching scripts/run_backtest_pricer.py BASELINE_CONFIG
+
+strategy:
+  name: "empirical_put_selling_baseline"
+  module: "strategies.empirical_put_selling.strategy"
+  class: "EmpiricalPricingStrategy"
+  parameters:
+    spot_symbol: "BOVA11"
+    put_or_call: "CALL"                 # From BASELINE_CONFIG
+    top_n_sells: 1                       # Sell top N
+
+    exit_dte: 0
+    min_dte: 0                           # From BASELINE_CONFIG
+    max_dte: 60
+    min_fvolume: 10000                   # From BASELINE_CONFIG
+
+    premium_threshold: 0.0               # From BASELINE_CONFIG
+    lookback_days: 1008                  # 4*252 from BASELINE_CONFIG
+    num_simulations: 10000
+    risk_free_rate: 0.0                  # From BASELINE_CONFIG
+
+backtest:
+  start_date: "2018-04-01"              # From BASELINE_CONFIG
+  end_date: "2022-12-31"                # From BASELINE_CONFIG
+  initial_cash: 3000                     # From BASELINE_CONFIG
+
+analysis:
+  results_path: "results/empirical_put_selling_baseline"
+  risk_free_rate: 0.0
+  save_artifacts: true
